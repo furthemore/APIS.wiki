@@ -34,46 +34,49 @@ The current implementation is Square. If you'd like to use a different account, 
 ## Other Installation Stuff
 Some of this might be in the full installation script below. Werkzeug should not be installed on production servers unless you know how to secure it properly.
 
-`sudo apt-get install python-dev libffi-dev libssl-dev sendmail python-configobj zlib1g libx11-6 fontconfig libfreetype6 libxext6 libxrender1`
-`sudo pip install pytz authorizenet django-import-export django-mathfilters django-nested-inline django-extensions Werkzeug`
-`cd /tmp`
-`wget https://downloads.wkhtmltopdf.org/0.12/0.12.4/wkhtmltox-0.12.4_linux-generic-amd64.tar.xz`
-`sudo tar -C /usr/local -xJvf wkhtmltox-0.12.4_linux-generic-amd64.tar.xz wkhtmltox`
+    sudo apt-get install python-dev libffi-dev libssl-dev sendmail python-configobj zlib1g libx11-6 fontconfig libfreetype6 libxext6 libxrender
+    sudo pip install pytz authorizenet django-import-export django-mathfilters django-nested-inline django-extensions Werkzeug
+    cd /tmp
+    wget https://downloads.wkhtmltopdf.org/0.12/0.12.4/wkhtmltox-0.12.4_linux-generic-amd64.tar.xz
+    sudo tar -C /usr/local -xJvf wkhtmltox-0.12.4_linux-generic-amd64.tar.xz wkhtmltox
 
 
 # Full Installation Script
 We try to keep this as up-to-date as possible. YYMV.
 
-`apt-get update`
-`sudo apt-get install postgresql-9.3 python-psycopg2`
-`sudo -u postgres psql postgres`
-    `create database <db>;`
-    `create user <user>;`
-    `alter user <user> with password 'something-here';`
-    `ALTER ROLE <user> SET client_encoding TO 'utf8';`
-    `ALTER ROLE <user> SET default_transaction_isolation TO 'read committed';`
-    `ALTER ROLE <user> SET timezone TO 'UTC';`
-    `GRANT ALL PRIVILEGES ON DATABASE <db> TO <user> ;`
-`sudo service postgresql start`
-`sudo update-rc.d postgresql enable`
-`sudo apt-get install libapache2-mod-wsgi git`
-`sudo apt-get install python-dev libffi-dev libssl-dev libxml2-dev libxslt1-dev zlib1g-dev`
-`sudo apt-get install python-pip build-essential`
-`sudo pip install pytz django-import-export django-mathfilters django-nested-inline`
-`sudo pip install Django==1.9.8`
-`sudo pip install pyxb==1.2.4`
-`sudo pip install -U pip`
+    apt-get update
+    sudo apt-get install postgresql-9.3 python-psycopg2
+    sudo -u postgres psql postgres
+
+    create database <db>;
+    create user <user>;
+    alter user <user> with password 'something-here';
+    ALTER ROLE <user> SET client_encoding TO 'utf8';
+    ALTER ROLE <user> SET default_transaction_isolation TO 'read committed';
+    ALTER ROLE <user> SET timezone TO 'UTC';
+    GRANT ALL PRIVILEGES ON DATABASE <db> TO <user> ;
+
+    sudo service postgresql start
+    sudo update-rc.d postgresql enable
+    sudo apt-get install libapache2-mod-wsgi git
+    sudo apt-get install python-dev libffi-dev libssl-dev libxml2-dev libxslt1-dev zlib1g-dev
+    sudo apt-get install python-pip build-essential
+    sudo pip install pytz django-import-export django-mathfilters django-nested-inline
+    sudo pip install Django==1.9.8
+    sudo pip install pyxb==1.2.4
+    sudo pip install -U pip`
 
 **The following are general steps to getting the site running. See the Django tutorial for more information.**
-`cd ~`
-`mkdir projects`
-`cd projects`
-`git clone https://github.com/furthemore/APIS.git`
-`--change settings in APIS/fm_eventmanager/settings.py as needed--`
-    `--DEBUG to true or false (depending on server role)`
-    `--Mail service settings`
-`--change path in wsgi.py--`
-`--create superuser--`
-`--migrate database--`
-`--collect static--`
+
+    cd ~
+    mkdir projects
+    cd projects
+    git clone https://github.com/furthemore/APIS.git
+    --change settings in APIS/fm_eventmanager/settings.py as needed--
+    --DEBUG to true or false (depending on server role)
+    --Mail service settings
+    --change path in wsgi.py--
+    --create superuser--
+    --migrate database--
+    --collect static--
 
