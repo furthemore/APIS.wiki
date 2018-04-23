@@ -1,14 +1,16 @@
 # Available Endpoints
 
-## Form Start Pages
+## Attendee Registration
 
-No post or get data required, though some have url requirements
+_Some endpoints have url or session requirements_
 
 **/registration/**
 
-Returns the standard attendee form for the default event
+Returns the standard attendee form for the default event.
 
-## Attendee Registration
+**/registration/onsite/**
+
+Returns the onsite registration form which does not take payment. Payment must be handled by some card-present method.
 
 **POST: /registration/add/**
 
@@ -39,7 +41,22 @@ Drop all attendees from the cart and clear the session
 
 ## Staff Registration
 
+**/registration/staff/{token}/**
+
+This is the starting url for the staff registration workflow. The token in the url must be the registration token from the staff record.
+
 **POST: /registration/staff/lookup/**
+
+Lookup a staff registration using a registration token and their email address. A located staff member is loaded into the session and the user is redirected to the /registration/staff url below to continue to the staff registration form.
+
+Post data schema: 
+    { token: "", email: "" }
+
+**/registration/staff/**
+
+Returns the staff registration form. The staff record must be loaded into the session after a successful match using the above token url.
+
+
 
 ## Utility 
 
