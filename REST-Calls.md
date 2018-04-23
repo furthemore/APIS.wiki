@@ -35,11 +35,12 @@ Post data schema:
 Retrieve the current session's order item list and cart total. 
 
 Get data schema:
-{ 
-     total: XX.XX, 
-     discount: {},
-     order_items: [  ] 
-}
+
+    { 
+         total: XX.XX, 
+         discount: {},
+         order_items: [  ] 
+    }
 
 
 **POST: /registration/remove/**
@@ -56,6 +57,22 @@ Post data schema:
 Drop all attendees from the cart and clear the session
 
 **POST: /registration/checkout/**
+
+There are two types of checkout: zero-sum and payment required. For zero-sum payments, the post data should be an empty object. The nonce item below is specific to square. If using a different merchant account you may need to pass credit card data and update the views.py file to accept those additional parameters.
+
+Payment required post data schema: 
+
+    {
+        onsite: false,
+        billingData: {
+            cc_firstname: "", cc_lastname: "", 'email': "",
+            address1: "", address2: "", city: "", state: "", country: "", postal: "",
+            nonce: ""
+        },
+        charityDonation: "X.XX",
+        orgDonation: "X.XX"
+    }
+
 
 ## Dealer Registration
 
