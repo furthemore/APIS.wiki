@@ -32,6 +32,15 @@ Post data schema:
 
 **GET: /registration/cart/**
 
+Retrieve the current session's order item list and cart total. 
+
+Get data schema:
+{ 
+     total: XX.XX, 
+     discount: {},
+     order_items: [  ] 
+}
+
 
 **POST: /registration/remove/**
 
