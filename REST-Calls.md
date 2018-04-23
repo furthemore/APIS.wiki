@@ -2,11 +2,11 @@
 
 ## Attendee Off-site Registration
 
-**/registration/**
+### /registration/
 
 This is the starting url for off-site attendee registration. Returns the standard attendee form for the default event.
 
-**POST: /registration/cart/add/**
+### POST: /registration/cart/add/
 
 Add an attendee and their selected price level and options to the cart. More than one attendee can be added per checkout transaction. The user is redirected to the cart page on a successful add.
 
@@ -24,7 +24,7 @@ Post data schema:
     }
 
 
-**GET: /registration/cart/**
+### GET: /registration/cart/
 
 Retrieve the current session's order item list and cart total. 
 
@@ -37,7 +37,7 @@ Get data schema:
     }
 
 
-**POST: /registration/cart/remove/**
+### POST: /registration/cart/remove/
 
 Remove an attendee from the cart and clear objects from the database: attendee, order items, order options
 
@@ -46,11 +46,11 @@ Post data schema:
     { id: X }
 
 
-**GET: /registration/cart/abandon/**
+### GET: /registration/cart/abandon/
 
 Drop all attendees from the cart and clear the session
 
-**POST: /registration/cart/discount/**
+### POST: /registration/cart/discount/
 
 Applies the discount to the cart in the current session. The checkout page should be reloaded after a successful call to display the new cart.
 
@@ -58,7 +58,7 @@ Post data schema:
 
     { discount: "" }
 
-**POST: /registration/cart/checkout/**
+### POST: /registration/cart/checkout/
 
 There are two types of checkout: zero-sum and payment required. For zero-sum payments, the post data should be an empty object. The nonce item below is specific to square. If using a different merchant account you may need to pass credit card data and update the views.py file to accept those additional parameters.
 
@@ -75,23 +75,23 @@ Payment required post data schema:
         orgDonation: "X.XX"
     }
 
-**/registration/cart/done/**
+### /registration/cart/done/
 
 This is the ending url for the attendee registration workflow.
 
 ## Attendee On-site Registration
 
-**/registration/onsite/**
+### /registration/onsite/
 
 This is the starting url for on-site attendee registration. Returns the onsite registration form which does not take payment. Payment must be handled by some card-present method.
 
 ## Dealer Registration
 
-**/registration/dealer/**
+### /registration/dealer/
 
 This is the starting url for the dealer application workflow. This form does not take payment.
 
-**POST: /registration/dealer/add/**
+### POST: /registration/dealer/add/
 
 Add a dealer (and their relevant attendee info) to the database. No cart interaction. TableSize should be an id returned from the tables utility endpoint.
 
@@ -114,15 +114,15 @@ Post data schema:
     }
 
 
-**/registration/dealer/thanks/**
+### /registration/dealer/thanks/
 
 This is the ending url for the dealer application workflow. 
 
-**/registration/dealer/{token}/**
+### /registration/dealer/{token}/
 
 This is the starting url for the dealer payment workflow. The token in the url must be the registration token from the dealer record.
 
-**POST: /registration/dealer/lookup/**
+### POST: /registration/dealer/lookup/
 
 Lookup a staff registration using a registration token and their email address. A located dealer record is loaded into the session and the user is redirected to the /registration/dealer/invoice/ url below to continue to the dealer checkout form.
 
@@ -131,21 +131,21 @@ Post data schema:
     { token: "", email: "" }
 
 
-**POST: /registration/dealer/invoice/**
+### POST: /registration/dealer/invoice/
 
-**POST: /registration/dealer/checkout/**
+### POST: /registration/dealer/checkout/
 
-**/registration/dealer/done/**
+### /registration/dealer/done/
 
 This is the ending url for the dealer payment workflow.
 
 ## Staff Registration
 
-**/registration/staff/{token}/**
+### /registration/staff/{token}/
 
 This is the starting url for the staff registration workflow. The token in the url must be the registration token from the staff record.
 
-**POST: /registration/staff/lookup/**
+### POST: /registration/staff/lookup/
 
 Lookup a staff registration using a registration token and their email address. A located staff member is loaded into the session and the user is redirected to the /registration/staff url below to continue to the staff registration form.
 
@@ -153,7 +153,7 @@ Post data schema:
 
     { token: "", email: "" }
 
-**/registration/staff/**
+### /registration/staff/
 
 Returns the staff registration form. The staff record must be loaded into the session after a successful match using the above token url.
 
@@ -163,7 +163,7 @@ Returns the staff registration form. The staff record must be loaded into the se
 
 ### Shirt Sizes
 
-**GET: /registration/shirts/**
+### GET: /registration/shirts/
 
 Returns a list of valid shirt sizes and their database ids
 
@@ -176,7 +176,7 @@ Example Return:
 
     [{"name": "Small", "id": 1}, {"name": "Medium", "id": 2}, {"name": "Large", "id": 3}, {"name": "Extra Large", "id": 4}, {"name": "2x", "id": 5}, {"name": "3x", "id": 6}]
 
-**GET: /registration/pricelevels/**
+### GET: /registration/pricelevels/
 
 Returns a list of public price types valid for the current datetime, the base price and any options
 
@@ -198,7 +198,7 @@ Example Return:
 
     [{"description": "Regular attendee description here", "base_price": "45.00", "options": [{"name": "Con Book", "required": false, "list": [], "value": "0.00", "type": "bool", "id": 2}], "name": "Attendee", "id": 3}, {"description": "Sponsor description", "base_price": "90.00", "options": [{"name": "Con Book", "required": false, "list": [], "value": "0.00", "type": "bool", "id": 3}, {"name": "T-shirt", "required": true, "list": [{"name": "Small", "id": 1}, {"name": "Medium", "id": 2}, {"name": "Large", "id": 3}, {"name": "Extra Large", "id": 4}, {"name": "2x", "id": 5}, {"name": "3x", "id": 6}], "value": "0.00", "type": "ShirtSizes", "id": 1}], "name": "Sponsor", "id": 4}, {"description": "Super Sponsor Description", "base_price": "150.00", "options": [{"name": "Con Book", "required": false, "list": [], "value": "0.00", "type": "bool", "id": 5}, {"name": "T-shirt", "required": true, "list": [{"name": "Small", "id": 1}, {"name": "Medium", "id": 2}, {"name": "Large", "id": 3}, {"name": "Extra Large", "id": 4}, {"name": "2x", "id": 5}, {"name": "3x", "id": 6}], "value": "0.00", "type": "ShirtSizes", "id": 4}], "name": "Super Sponsor", "id": 5}, {"description": "Elite Sponsor Description", "base_price": "235.00", "options": [{"name": "Con Book", "required": false, "list": [], "value": "0.00", "type": "bool", "id": 8}, {"name": "T-shirt", "required": true, "list": [{"name": "Small", "id": 1}, {"name": "Medium", "id": 2}, {"name": "Large", "id": 3}, {"name": "Extra Large", "id": 4}, {"name": "2x", "id": 5}, {"name": "3x", "id": 6}], "value": "0.00", "type": "ShirtSizes", "id": 7}, {"name": "Guest of Honor Dinner Tickets", "required": false, "list": [], "value": "40.00", "type": "int", "id": 6}], "name": "Elite Sponsor", "id": 6}, {"description": "Raven God description", "base_price": "675.00", "options": [{"name": "Con Book", "required": false, "list": [], "value": "0.00", "type": "bool", "id": 9}, {"name": "T-shirt", "required": true, "list": [{"name": "Small", "id": 1}, {"name": "Medium", "id": 2}, {"name": "Large", "id": 3}, {"name": "Extra Large", "id": 4}, {"name": "2x", "id": 5}, {"name": "3x", "id": 6}], "value": "0.00", "type": "ShirtSizes", "id": 10}, {"name": "Extra Guest of Honor Dinner Tickets", "required": false, "list": [], "value": "40.00", "type": "int", "id": 11}], "name": "Raven God", "id": 7}]
 
-**GET: /registration/departments/**
+### GET: /registration/departments/
 
 The list of departments that be displayed in the volunteer interest section
 
@@ -211,7 +211,7 @@ Example Return:
 
     [{"name": "Registration", "id": 2}, {"name": "Hospitality", "id": 3}, {"name": "Programming", "id": 4}, {"name": "Gaming", "id": 5}]
 
-**GET: /registration/tables/**
+### GET: /registration/tables/
 
 Returns a list of valid dealer table sizes, available table options and their database ids
 
