@@ -33,11 +33,57 @@ Drop all attendees from the cart and clear the session
 
 ## Dealer Registration
 
-**POST: /registration/dealer/lookup/**
+**/registration/dealer/**
+
+This is the starting url for the dealer application workflow. This form does not take payment.
 
 **POST: /registration/dealer/add/**
 
+Add a dealer (and their relevant attendee info) to the database. No cart interaction. TableSize should be an id returned from the tables utility endpoint.
+
+Post data schema: 
+
+    {
+        attendee: {
+            id: X,
+            firstName: "", lastName: "", address1: "", address2: "", city: "",
+            state: "", country: "", postal: "", phone: "", email: "", emailsOk: "true/false",
+            badgeName: ""         
+        },
+        dealer: {
+            id: X,
+            businessName: "", website: "",  description: "", license: "", 
+            power: "true/false", wifi: "true/false", wall: "true/false", near: "", far: "",
+            reception: "true/false", artShow: "true/false", breakfast: "true/false", switch: "true/false",
+            charityRaffle: "true/false", agreeToRules: "true/false", buttonOffer: "true/false"
+        },
+    }
+
+
+**/registration/dealer/thanks/**
+
+This is the ending url for the dealer application workflow. 
+
+**/registration/dealer/{token}/**
+
+This is the starting url for the dealer payment workflow. The token in the url must be the registration token from the dealer record.
+
+**POST: /registration/dealer/lookup/**
+
+Lookup a staff registration using a registration token and their email address. A located dealer record is loaded into the session and the user is redirected to the /registration/dealer/invoice/ url below to continue to the dealer checkout form.
+
+Post data schema: 
+
+    { token: "", email: "" }
+
+
+**POST: /registration/dealer/invoice/**
+
 **POST: /registration/dealer/checkout/**
+
+**/registration/dealer/done/**
+
+This is the ending url for the dealer payment workflow.
 
 ## Staff Registration
 
@@ -50,6 +96,7 @@ This is the starting url for the staff registration workflow. The token in the u
 Lookup a staff registration using a registration token and their email address. A located staff member is loaded into the session and the user is redirected to the /registration/staff url below to continue to the staff registration form.
 
 Post data schema: 
+
     { token: "", email: "" }
 
 **/registration/staff/**
@@ -104,8 +151,27 @@ The list of departments that be displayed in the volunteer interest section
 | Field    | Type        | Description     |
 |----------|-------------|-----------------|
 | name | string | Display name |
-| id | integer | Database id, needs to be returned with the attendee’s data |
+| id | integer | Database id, needs to be returned with the attendee's data |
 
 Example Return: 
 
     [{"name": "Registration", "id": 2}, {"name": "Hospitality", "id": 3}, {"name": "Programming", "id": 4}, {"name": "Gaming", "id": 5}]
+
+**GET: /registration/tables/**
+
+Returns a list of valid dealer table sizes, available table options and their database ids
+
+| Field    | Type        | Description     |
+|----------|-------------|-----------------|
+| name | string | Display name |
+| id | integer | Database id, needs to be returned with the dealer's data |
+| description | string | Description of table type |
+| chairMin | integer | The minimum number of chairs the dealer can request |
+| chairMax | integer | The max number of chairs the dealer can request. Should be the same number as chairMin if no choice should be offered. |
+| basePrice | string | This table type’s base price, formatted to have two decimal points |
+
+
+
+
+
+
