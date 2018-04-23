@@ -12,7 +12,7 @@ This is the starting url for off-site attendee registration. Returns the standar
 
 This is the starting url for on-site attendee registration. Returns the onsite registration form which does not take payment. Payment must be handled by some card-present method.
 
-**POST: /registration/add/**
+**POST: /registration/cart/add/**
 
 Add an attendee and their selected price level and options to the cart. More than one attendee can be added per checkout transaction. The user is redirected to the cart page on a successful add.
 
@@ -43,7 +43,7 @@ Get data schema:
     }
 
 
-**POST: /registration/remove/**
+**POST: /registration/cart/remove/**
 
 Remove an attendee from the cart and clear objects from the database: attendee, order items, order options
 
@@ -52,11 +52,19 @@ Post data schema:
     { id: X }
 
 
-**GET: /registration/abandon/**
+**GET: /registration/cart/abandon/**
 
 Drop all attendees from the cart and clear the session
 
-**POST: /registration/checkout/**
+**POST: /registration/cart/discount/**
+
+Applies the discount to the cart in the current session. The checkout page should be reloaded after a successful call to display the new cart.
+
+Post data schema:
+
+    { discount: "" }
+
+**POST: /registration/cart/checkout/**
 
 There are two types of checkout: zero-sum and payment required. For zero-sum payments, the post data should be an empty object. The nonce item below is specific to square. If using a different merchant account you may need to pass credit card data and update the views.py file to accept those additional parameters.
 
@@ -73,6 +81,9 @@ Payment required post data schema:
         orgDonation: "X.XX"
     }
 
+**/registration/cart/done/**
+
+This is the ending url for the attendee registration workflow.
 
 ## Dealer Registration
 
