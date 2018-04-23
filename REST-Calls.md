@@ -1,16 +1,10 @@
 # Available Endpoints
 
-## Attendee Registration
-
-_Some endpoints have url or session requirements_
+## Attendee Off-site Registration
 
 **/registration/**
 
 This is the starting url for off-site attendee registration. Returns the standard attendee form for the default event.
-
-**/registration/onsite/**
-
-This is the starting url for on-site attendee registration. Returns the onsite registration form which does not take payment. Payment must be handled by some card-present method.
 
 **POST: /registration/cart/add/**
 
@@ -84,6 +78,12 @@ Payment required post data schema:
 **/registration/cart/done/**
 
 This is the ending url for the attendee registration workflow.
+
+## Attendee On-site Registration
+
+**/registration/onsite/**
+
+This is the starting url for on-site attendee registration. Returns the onsite registration form which does not take payment. Payment must be handled by some card-present method.
 
 ## Dealer Registration
 
