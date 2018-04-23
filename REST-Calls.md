@@ -6,15 +6,32 @@ _Some endpoints have url or session requirements_
 
 **/registration/**
 
-Returns the standard attendee form for the default event.
+This is the starting url for off-site attendee registration. Returns the standard attendee form for the default event.
 
 **/registration/onsite/**
 
-Returns the onsite registration form which does not take payment. Payment must be handled by some card-present method.
+This is the starting url for on-site attendee registration. Returns the onsite registration form which does not take payment. Payment must be handled by some card-present method.
 
 **POST: /registration/add/**
 
+Add an attendee and their selected price level and options to the cart. More than one attendee can be added per checkout transaction. The user is redirected to the cart page on a successful add.
+
+Post data schema: 
+
+    {
+        attendee: {
+            firstName: "", lastName: "", 
+            address1: "", address2: "", city: "", state: "", country: "", postal: "",
+            phone: "", email: "", birthdate: "mm/dd/yyyy",
+            badgeName: "", emailsOk: "true/false", surveyOk: "true/false", volDepts: "", asl: "true/false"
+        }, 
+        priceLevel: { id: X, options: [ { id: X, value: "" }, ... ] },
+        event: ""
+    }
+
+
 **GET: /registration/cart/**
+
 
 **POST: /registration/remove/**
 
