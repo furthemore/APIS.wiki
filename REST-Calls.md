@@ -109,8 +109,11 @@ Post data schema:
             businessName: "", website: "",  description: "", license: "", 
             power: "true/false", wifi: "true/false", wall: "true/false", near: "", far: "",
             reception: "true/false", artShow: "true/false", breakfast: "true/false", switch: "true/false",
-            charityRaffle: "true/false", agreeToRules: "true/false", buttonOffer: "true/false"
+            charityRaffle: "true/false", agreeToRules: "true/false", buttonOffer: "true/false", 
+            asstbreakfast: "true/false"
         },
+        'priceLevel': { 'id': X, 'options': [...] },
+        'event': ''
     }
 
 
@@ -131,7 +134,18 @@ Post data schema:
     { token: "", email: "" }
 
 
-### POST: /registration/dealer/invoice/
+### GET: /registration/dealer/invoice/
+
+Retrieve the current session's order item list and cart total. 
+
+Get data schema:
+
+    { 
+         total: XX.XX, 
+         discount: {},
+         order_items: [  ],
+         dealer: {}
+    }
 
 ### POST: /registration/dealer/checkout/
 
