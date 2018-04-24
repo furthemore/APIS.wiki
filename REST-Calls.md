@@ -218,7 +218,41 @@ Post data schema:
 
 Returns the staff registration form. The staff record must be loaded into the session after a successful match using the above token url.
 
+### GET: /registration/staff/invoice/
 
+Retrieve the current session's order item list and cart total. 
+
+Get data schema:
+
+    { 
+         total: XX.XX, 
+         discount: {},
+         order_items: [  ],
+         staff: {}
+    }
+
+### POST: /registration/staff/checkout/
+
+There are two types of checkout: zero-sum and payment required. For zero-sum payments, the post data should be an empty object. The nonce item below is specific to square. If using a different merchant account you may need to pass credit card data and update the views.py file to accept those additional parameters. Existing attendee and staff ids are required.
+
+Payment required post data schema: 
+
+    {
+        'attendee': {
+            id: X,
+            firstName: "", lastName: "", 
+            address1: "", address2: "", city: "",  state: "", country: "",
+            birthdate : "mm/dd/yyyy", phone: "", badgeName: ""
+        }, 
+        staff: {
+            id: X, 
+            twitter: "", telegram: "", shirtsize: X, 
+            specialSkills: "", specialFood: "", specialMedical: "",
+            contactPhone: "", contactName: "", contactRelation: ""
+        },
+       'priceLevel': { 'id': X, 'options': {} },
+        event': ''
+    }
 
 ## Utility 
 
