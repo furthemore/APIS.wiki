@@ -135,11 +135,22 @@ This is the starting url for the dealer payment workflow. The token in the url m
 
 ### POST: /registration/dealer/lookup/
 
-Lookup a staff registration using a registration token and their email address. A located dealer record is loaded into the session and the user is redirected to the /registration/dealer/invoice/ url below to continue to the dealer checkout form.
+Lookup a staff registration using a registration token and their email address. A located dealer record is loaded into the session and the user is redirected to the dealer infourl below to continue to the dealer checkout form.
 
 Post data schema: 
 
     { token: "", email: "" }
+
+### GET: /registration/dealer/info/
+
+Retrieve the dealer currently in the session and return the info needed to populate the registration form.
+
+Get data schema:
+
+    {
+        dealer: {}, badge: {},
+        jsonDealer: {}, jsonTable: {}, jsonAttendee: {}, jsonBadge: {}, jsonLevel: {}
+    }
 
 ### POST: /registration/dealer/add/
 
@@ -214,9 +225,16 @@ Post data schema:
 
     { token: "", email: "" }
 
-### /registration/staff/
+### GET: /registration/staff/info/
 
 Returns the staff registration form. The staff record must be loaded into the session after a successful match using the above token url.
+
+Get data schema:
+
+    {
+        staff: {}, badge: {},
+        jsonStaff: {}, jsonDiscount: {}, jsonAttendee: {}, jsonBadge: {}, jsonLevel: {}
+    }
 
 ### GET: /registration/staff/invoice/
 
