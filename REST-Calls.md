@@ -91,7 +91,7 @@ This is the starting url for on-site attendee registration. Returns the onsite r
 
 This is the starting url for the dealer application workflow. This form does not take payment.
 
-### POST: /registration/dealer/add/
+### POST: /registration/dealer/addnew/
 
 Add a dealer (and their relevant attendee info) to the database. No cart interaction. TableSize should be an id returned from the tables utility endpoint.
 
@@ -99,23 +99,20 @@ Post data schema:
 
     {
         attendee: {
-            id: X,
             firstName: "", lastName: "", address1: "", address2: "", city: "",
-            state: "", country: "", postal: "", phone: "", email: "", emailsOk: "true/false",
+            state: "", country: "", postal: "", phone: "", email: "", birthdate: "mm/dd/yyyy"
+            emailsOk: "true/false", surveyOk: "true/false",
             badgeName: ""         
         },
         dealer: {
-            id: X,
             businessName: "", website: "",  description: "", license: "", 
             power: "true/false", wifi: "true/false", wall: "true/false", near: "", far: "",
+            chairs: "", tables: "", partners: [{}], asstbreakfast: "true/false"
             reception: "true/false", artShow: "true/false", breakfast: "true/false", switch: "true/false",
-            charityRaffle: "true/false", agreeToRules: "true/false", buttonOffer: "true/false", 
-            asstbreakfast: "true/false"
+            charityRaffle: "true/false", agreeToRules: "true/false", buttonOffer: "true/false"            
         },
-        'priceLevel': { 'id': X, 'options': [...] },
         'event': ''
     }
-
 
 ### /registration/dealer/thanks/
 
@@ -133,6 +130,31 @@ Post data schema:
 
     { token: "", email: "" }
 
+### POST: /registration/dealer/add/
+
+Update some of the information already collected and record the price level requested. User is redirected to the invoice url on a successful add. Existing attendee and dealer ids must be passed back with the data.
+
+Post data schema: 
+
+    {
+        attendee: {
+            id: X,
+            firstName: "", lastName: "", address1: "", address2: "", city: "",
+            state: "", country: "", postal: "", phone: "", email: "", 
+            emailsOk: "true/false", surveyOk: "true/false",
+            badgeName: ""         
+        },
+        dealer: {
+            id: X,
+            businessName: "", website: "",  description: "", license: "", 
+            power: "true/false", wifi: "true/false", wall: "true/false", near: "", far: "",
+            reception: "true/false", artShow: "true/false", breakfast: "true/false", switch: "true/false",
+            charityRaffle: "true/false", agreeToRules: "true/false", buttonOffer: "true/false", 
+            asstbreakfast: "true/false"
+        },
+        'priceLevel': { 'id': X, 'options': [...] },
+        'event': ''
+    }
 
 ### GET: /registration/dealer/invoice/
 
@@ -148,6 +170,20 @@ Get data schema:
     }
 
 ### POST: /registration/dealer/checkout/
+
+There are two types of checkout: zero-sum and payment required. For zero-sum payments, the post data should be an empty object. The nonce item below is specific to square. If using a different merchant account you may need to pass credit card data and update the views.py file to accept those additional parameters.
+
+Payment required post data schema: 
+
+    {
+        billingData: {
+            cc_firstname: "", cc_lastname: "", 'email': "",
+            address1: "", address2: "", city: "", state: "", country: "", postal: "",
+            nonce: ""
+        },
+        charityDonation: "X.XX",
+        orgDonation: "X.XX"
+    }
 
 ### /registration/dealer/done/
 
