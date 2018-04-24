@@ -1,5 +1,16 @@
 # Available Endpoints
 
+[Attendee Off-Site Registration](https://github.com/furthemore/APIS/wiki/REST-Calls#attendee-off-site-registration)
+
+[Attendee On-Site Registration](https://github.com/furthemore/APIS/wiki/REST-Calls#attendee-on-site-registration)
+
+[Dealer Registration](https://github.com/furthemore/APIS/wiki/REST-Calls#dealer-registration)
+
+[Staff Registration](https://github.com/furthemore/APIS/wiki/REST-Calls#staff-registration)
+
+[Utility](https://github.com/furthemore/APIS/wiki/REST-Calls#utility)
+
+
 ## Attendee Off-site Registration
 
 ### /registration/
