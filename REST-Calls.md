@@ -254,6 +254,10 @@ Payment required post data schema:
         event': ''
     }
 
+### /registration/staff/done/
+
+This is the ending url for the staff registration workflow.
+
 ## Utility 
 
 ### Shirt Sizes
