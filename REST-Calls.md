@@ -213,9 +213,13 @@ This is the ending url for the dealer payment workflow.
 
 ## Staff Registration
 
+### /registration/newstaff/{token}
+
+This is the starting url for new staff registration workflow. Only use this url if the new staff member has not already registered as an attendee as this workflow will create a new attendee record. 
+
 ### /registration/staff/{token}/
 
-This is the starting url for the staff registration workflow. The token in the url must be the registration token from the staff record.
+This is the starting url for existing or returning staff registration workflow. The token in the url must be the registration token from the staff record.
 
 ### POST: /registration/staff/lookup/
 
