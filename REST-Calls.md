@@ -251,7 +251,7 @@ Get data schema:
 
 ### POST: /registration/staff/checkout/
 
-There are two types of checkout: zero-sum and payment required. For zero-sum payments, the post data should be an empty object. The nonce item below is specific to square. If using a different merchant account you may need to pass credit card data and update the views.py file to accept those additional parameters. Existing attendee and staff ids are required.
+Returning staff are not expected to pay for a regular level badge. The upgrade form should be used for any staff who wish to upgrade to a sponsorship level.
 
 Payment required post data schema: 
 
@@ -268,7 +268,6 @@ Payment required post data schema:
             specialSkills: "", specialFood: "", specialMedical: "",
             contactPhone: "", contactName: "", contactRelation: ""
         },
-       'priceLevel': { 'id': X, 'options': {} },
         event': ''
     }
 
