@@ -19,14 +19,14 @@ New staff can enter their attendee and staff information in one form. They can a
 1. Email registration instructions
 
 ### Generate a Temporary Token
-If a new staff member has not yet registered, the first step is to generate a temporary token so they can access the staff registration form. On the TempToken list page, click Add Temp Token. The add form will generate a new unique token automatically. Enter the person's email and set a date/time to expire the token. Save the new token and return to the TempToken list page. 
+If a new staff member has not yet registered, the first step is to generate a temporary token so they can access the staff registration form. On the TempToken list page, click Add Temp Token. The add form will generate a new unique token automatically. Enter the person's Email and set the Valid Until date/time to a future date. Save the new token and return to the TempToken list page. 
 
 ### Email Registration Instructions
 On the TempToken list page, select the person's token, select Send New Staff Registration Instructions from the action list and click Go. The system will generate the registration link for the token and send the new staff email template. 
 
 ### Problems?
 
-**I didn't receive the email** - You can send them a link directly. The url pattern is https://<site root>/registration/staff/new/<token> where <site root> is your site's base APIS url and <token> is the person's temporary token. Make sure the person's token hasn't expired yet.
+**I didn't receive the email** - You can send them a link directly. The url pattern is https://<site root>/registration/staff/new/<token> where <site root> is your site's base APIS url and <token> is the person's temporary token. Make sure the token hasn't expired yet.
 
 **My token expired** - Locate the person's token and change the Valid Until date/time to be in the future. You can use the TempToken list page to resend their link, or just have them re-use the link they have. 
 
@@ -41,9 +41,17 @@ Attendees who have already registered can be promoted to staff. The form will au
 
 ### Promote the Attendee
 
+Anyone with access to the Attendee table can promote an attendee to staff. If the staff registration is handled by a different person/department than attendee registration, contact the attendee registration person/department and ask them to promote the attendee to staff. They will need enough identifying information to be able to locate the attendee record. When the record has been located, use the Promote To Staff action at the top of the list page to create a blank staff record for that attendee.
+
 ### Email Registration Instructions
 
+After the attendee has been promoted, their mostly empty staff record should be available on the Staff list page. Select their record and use the Send Registration Instructions action to send them their registration link. 
+
 ### Problems
+
+**I didn't receive the email** - You can send them a link directly. The url pattern is https://<site root>/registration/staff/<token> where <site root> is your site's base APIS url and <token> is the person's staff registration token. You can find the token on the person's Staff record page.
+
+**My session expired** - Once they enter the registration form, they have one hour to complete registration before the system will force them to start over. They can re-use the link in their email to restart the process 
 
 ## Returning Staff
 
