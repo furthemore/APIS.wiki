@@ -60,3 +60,17 @@ A returning staff member starts out with a copy of their previous event's data. 
 1. Copy staff to current event
 1. Email registration instructions
 
+### Copy Staff to Current Event
+
+On the staff list page, select the staff who are returning. Use the Copy To Event... action to verify the list of staff and select the event to copy them into. Click Copy if everything is correct, or go back to the list to modify the selected staff list. The system will make a new staff record and new blank badge for the selected event. Most fields are copied into the new record and the staff member can update most fields in the next step. They cannot change their department or title, so adjust these if necessary before sending registration links. 
+
+### Email Registration Instructions
+
+Select the new staff record and use the Send Registration Instructions action to send them their registration link. 
+
+### Problems
+
+**I didn't receive the email** - You can send them a link directly. The url pattern is https://<site root>/registration/staff/<token> where <site root> is your site's base APIS url and <token> is the person's staff registration token. You can find the token on the person's Staff record page.
+
+**My session expired** - Once they enter the registration form, they have one hour to complete registration before the system will force them to start over. They can re-use the link in their email to restart the process.
+
