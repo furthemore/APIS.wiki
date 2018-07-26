@@ -1,8 +1,10 @@
-1. [Event Setup](#event-setup)
-1. [New Staff](#a-new-adventurer)
-1. [Promoting an Attendee](#i-already-registered)
-1. [Returning Staff](#returning-staff)
-1. [Administration](#administration)
+* [Event Setup](#event-setup)
+* [New Staff](#a-new-adventurer)
+* [Promoting an Attendee](#i-already-registered)
+* [Returning Staff](#returning-staff)
+* [Administration](#administration)
+  * [Staff List Page](#staff-list-page)
+  * [Staff Record Page](#staff-record-page)
 
 # Event Setup
 
