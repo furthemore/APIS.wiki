@@ -1,5 +1,11 @@
 # Staff Registration and Management
 
+1. [Event Setup](#event-setup)
+1. [New Staff](#a-new-adventurer)
+1. [Promoting an Attendee](#i-already-registered)
+1. [Returning Staff](#returning-staff)
+1. [Administration](#administration)
+
 ## Event Setup
 
 A few event setup items must be done before the staff registration form can be used by anyone. 
