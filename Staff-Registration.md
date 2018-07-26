@@ -80,7 +80,7 @@ Select the new staff record and use the Send Registration Instructions action to
 
 ### Staff Record Page
 
-The information available for each staff member is divided into sections for ease of editing. The fields in each section are described below. Any required fields are marked with an asterisk(*). Fields that the staff member will never see on a form are marked with a caret (^). Fields that a staff member can see but not update are marked with a plus (+).
+The information available for each staff member is divided into sections for ease of editing. The fields in each section are described below. Any required fields are marked with an asterisk (*). Fields that the staff member will never see on a form are marked with a caret (^). Fields that a staff member can see but not update are marked with a plus (+).
 
 **General Information**
 
@@ -94,6 +94,21 @@ The information available for each staff member is divided into sections for eas
 | ^Supervisor | The attendee data associated with this staff member’s supervisor. This is for future work and doesn’t do anything yet. |
 | Twitter | Their twitter handle |
 | Telegram | Their telegram handle |
-| ShirtSize | Their shirt size for staff shirt purposes |
+| *ShirtSize | Their shirt size for staff shirt purposes |
 
 **Emergency Contact Information**
+
+| Field Name | Description |
+|------------|-------------|
+| ContactName | The name of their emergency contact |
+| ContactPhone | Their contact’s phone number |
+| ContactRelation | The relationship to the contact person. |
+
+**Other Information**
+
+| Field Name | Description |
+|------------|-------------|
+| *SpecialSkills | Any special skills entered by the staff member. Required on the form, but not the admin portal |
+| *SpecialFood | Any food restrictions or allergies. Required on the form, but not the admin portal |
+| *SpecialMedical | Any special medical needs or requests. Required on the form, but not the admin portal |
+| ^Notes | Any notes that Staff Services wants to keep on this person. The staff member will never see this field. |
