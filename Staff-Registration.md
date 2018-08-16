@@ -94,6 +94,8 @@ Using any of these actions requires first selecting one or more staff records.
 
 **Send Registration Instructions** - Send the selected staff registration links and instructions for the current default event. There is no verification page for this action.
 
+**Checkin Staff** - Mark the selected staff as checked in. You can also do this on individual staff record pages by changing the Checked In checkbox and saving the record.
+
 **Copy to Event...** - This action will ask you to select the event to copy staff into. The event must exist, but does not need to be the default or be active in any way in order to use this action. 
 
 ### Searching and Filtering
