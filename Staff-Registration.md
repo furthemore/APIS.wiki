@@ -127,6 +127,7 @@ The information available for each staff member is divided into sections for eas
 | Twitter | Their twitter handle |
 | Telegram | Their telegram handle |
 | *ShirtSize | Their shirt size for staff shirt purposes |
+| ^Checked In | Administrative use only. If checked, this person has been checked in at the event. |
 
 **Emergency Contact Information**
 
