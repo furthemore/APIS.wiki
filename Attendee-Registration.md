@@ -7,6 +7,15 @@ A few event setup items must be done before the attendee registration form can b
 
 The head of Registration should have an admin portal login, change/delete access to the Attendee and Badge tables. They will be able to see attendee order item data through the Attendee table.
 
+# Badge Numbering
+
+Badges are not automatically numbered when an attendee registers online. This avoids reserving numbers for un-paid or duplicate entries but requires some manual work to get everyone numbered. There are actions available at the top of the Attendee List page to help with this process. Badge numbers can also be entered manually on the Attendee Record page.
+
+Attendee and staff badge numbers are assigned from different pools when using the actions to assign numbers; there will be a badge number 1 for attendees and a badge number 1 for staff. Badge numbers assigned using the actions will determine the next available number and assign a number to each selected attendee in the order that they registered.
+
+If you'd like certain individuals to have special numbers (ie - board members having lowest staff badge numbers, charity auction winners of certain attendee badge numbers, etc), either assign those numbers manually, or create a placeholder attendee with that badge number to hold it until that person has actually registered.
+
+
 
 # Administration
 
