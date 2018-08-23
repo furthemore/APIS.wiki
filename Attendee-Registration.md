@@ -51,3 +51,7 @@ Using any of these actions requires first selecting one or more attendee records
 
 
 ## Attendee Record Page
+
+## Badge List Page
+
+## Badge Record Page
