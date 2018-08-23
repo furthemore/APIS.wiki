@@ -7,6 +7,8 @@ A few event setup items must be done before the attendee registration form can b
 
 The head of Registration should have an admin portal login, change/delete access to the Attendee and Badge tables. They will be able to see attendee order item data through the Attendee table.
 
+# Price Types and Options
+
 # Badge Numbering
 
 Badges are not automatically numbered when an attendee registers online. This avoids reserving numbers for un-paid or duplicate entries but requires some manual work to get everyone numbered. There are actions available at the top of the Attendee List page to help with this process. Badge numbers can also be entered manually on the Attendee Record page.
@@ -15,7 +17,13 @@ Attendee and staff badge numbers are assigned from different pools when using th
 
 If you'd like certain individuals to have special numbers (ie - board members having lowest staff badge numbers, charity auction winners of certain attendee badge numbers, etc), either assign those numbers manually, or create a placeholder attendee with that badge number to hold it until that person has actually registered.
 
+# Badge Printing
 
+The badge number format is determined in the action setup in admin.py. For attendee badges, the format is 4 padded digits, so 55 becomes 0055 and 304 becomes 0304. This is done automatically and the leading zeros do not need to be in the badge number on the badge record itself. Staff badges have the letter S followed by 3 padded digits, so 55 becomes S055 and 304 becomes S304. This format can be changed in the admin.py file.
+
+The font and the sizing and positioning of the different elements are determined in the printing setup. See the resources/nametag folder for more information. The current layout is setup for use on a Brother QL-570 label printer.
+
+The printing software does understand unicode characters, so anything an attendee enters in the badge name field should print. 
 
 # Administration
 
