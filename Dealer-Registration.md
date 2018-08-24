@@ -6,9 +6,21 @@ The initial dealer registration form does not ask for dealers to select a badge 
 
 Some states make it easy for out-of-state sellers to apply for a temporary license. The current setup of APIS is to allow a dealer or dealer assistant to note this request in their application. If the state allows for temp license application at the event, that form should be provided to the dealers that request it. If the state requires advance application, the dealer applications should be approved with enough time to allow them to apply.
 
-# Accepting Dealers
+# Approving Dealers
+
+After deciding to accept a particular dealer's application, they must be marked as approved in their dealer record. When ready to send instructions, dealer staff can send payment instructions to each approved dealer using an action on the Dealer List page. These instructions will include a link that is unique to each dealer to make sure only approved dealers pay for their spot.
+
+The dealer will have to enter the email they used to apply in order to view the payment form and checkout. They have the option to update most information on the form, including options that may change their calculated cost (such as adding wifi). They may not change their table information using this form - they should contact the dealer staff who can change their table selection in the system.
+
+The dealer can choose to upgrade their badge or give additional donations as any user can. However, they can not add additional attendees to their order.
+
+After a dealer has paid, they will receive an invoice and the dealer list page will display how much they have been charged.
 
 # Dealer Assistants
+
+Dealer assistants's badges are paid for by the dealer at a slightly reduced rate. They will need to register as an attendee, but will receive a discount code to offset the price of a basic attendee badge. They may opt to pay for a higher badge level and will be charged the difference. 
+
+A dealer can add or change dealer assistant information by contacting the dealer staff for the appropriate form link. 
 
 # Price Calculation
 
