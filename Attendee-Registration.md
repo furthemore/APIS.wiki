@@ -5,7 +5,7 @@ A few event setup items must be done before the attendee registration form can b
 * The attendee registration dates in the Event table must be set to allow access
 * At least one price type must be available
 
-The head of Registration should have an admin portal login, change/delete access to the Attendee and Badge tables. They will be able to see attendee order item data through the Attendee table.
+The head of Registration should have an admin portal login, change/delete access to the Attendee, Badge, Price Type and Price Type Options tables. They will be able to see attendee order item data through the Attendee or Badge tables.
 
 # Price Types and Options
 
