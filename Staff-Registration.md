@@ -32,7 +32,7 @@ On the TempToken list page, select the person's token, select Send New Staff Reg
 
 ## Problems?
 
-**I didn't receive the email** - You can send them a link directly. The url pattern is https://<site root>/registration/staff/new/<token> where <site root> is your site's base APIS url and <token> is the person's temporary token. Make sure the token hasn't expired yet.
+**I didn't receive the email** - You can send them a link directly. The url pattern is https://"site root"/registration/staff/new/"token" where "site root" is your site's base APIS url and "token" is the person's temporary token. Make sure the token hasn't expired yet. If it has expired, change the end date to a future date and save the token.
 
 **My token expired** - Locate the person's token and change the Valid Until date/time to be in the future. You can use the TempToken list page to resend their link, or just have them re-use the link they have. 
 
