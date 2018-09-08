@@ -23,7 +23,7 @@ The badge number format is determined in the action setup in admin.py. For atten
 
 The font and the sizing and positioning of the different elements are determined in the printing setup. See the resources/nametag folder for more information. The current layout is setup for use on a Brother QL-570 label printer.
 
-The printing software does understand unicode characters, so anything an attendee enters in the badge name field should print. 
+The printing software does understand unicode characters, so anything an attendee enters in the badge name field should print, assuming the font supports that glyph. 
 
 # Administration
 
