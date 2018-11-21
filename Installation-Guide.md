@@ -26,7 +26,7 @@ Installation instructions are available here: https://docs.djangoproject.com/en/
 ## Git
 For Ubuntu, installation and configuration instructions are here: https://help.ubuntu.com/lts/serverguide/git.html
 
-## Django 1.9.8
+## Django 1.11.6
 This is usually available through apt if using an Ubuntu server.
 
 ## Django-Import-Export
@@ -68,7 +68,7 @@ We try to keep this as up-to-date as possible. YYMV.
     sudo apt-get install python-dev libffi-dev libssl-dev libxml2-dev libxslt1-dev zlib1g-dev
     sudo apt-get install python-pip build-essential
     sudo pip install pytz django-import-export django-mathfilters django-nested-inline
-    sudo pip install Django==1.9.8
+    sudo pip install Django==1.1.6
     sudo pip install pyxb==1.2.4
     sudo pip install -U pip`
 
