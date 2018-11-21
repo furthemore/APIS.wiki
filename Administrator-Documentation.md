@@ -19,6 +19,18 @@ Several sections of text should be vetted by a Registration department represent
 * The minor instructions sections of the registration_payment.html and registration_payment.txt email templates
 * (optional) Any supplemental description text on minor price types
 
+# Emails
+
+The system sends automated emails at several points in the various registration workflows. The logic and template selection for these emails are all in the file registration/emails.py. You'll need to edit this to add your organization's email addresses and change any subject lines or templates. 
+
+**This setup will be moved to an admin page in a future release**
+
+Templates are located in the registration/templates/registration/emails folder. They are very VERY basic and should be added to substantially before use. 
+
+## SMTP settings
+
+Django's SMTP setup is located in the settings.py file. 
+
 
 # Price Types and Options
 
