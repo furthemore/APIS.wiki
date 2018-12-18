@@ -3,7 +3,7 @@ APIS has some dependencies that will need to be installed on the server.
 
 ## Ubuntu (or other linux) vs Windows
 
-Python and Django are intended to be run on linux, and APIS was written on linux, however it can be installed on Windows. 
+Python and Django are intended to be run on linux, and APIS was written on linux, however it can be installed on Windows. Badge printing is untested for this platform, but should work with an appropriate wkhtml2pdf binary.
 
 For windows installations, FastCGI/IIS setup instructions can be found [here](http://mrtn.me/blog/2012/06/27/running-django-under-windows-with-iis-using-fcgi/) and [here](https://www.toptal.com/django/installing-django-on-iis-a-step-by-step-tutorial)
 
@@ -26,7 +26,7 @@ Installation instructions are available here: https://docs.djangoproject.com/en/
 ## Git
 For Ubuntu, installation and configuration instructions are here: https://help.ubuntu.com/lts/serverguide/git.html
 
-## Django 1.11.6
+## Django 1.11.15
 This is usually available through apt if using an Ubuntu server.
 
 ## Django-Import-Export
