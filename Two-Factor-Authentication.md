@@ -4,7 +4,7 @@ APIS supports two-factor authentication (2FA) using FIDO U2F security tokens, TO
 
 ![Two-factor login example](https://i.imgur.com/jrQ2op5.png)
 
-# U2F security keys
+# U2F security keys (Physical)
 If you intend to use your U2F key on Android or iOS, you will need a token that supports Bluetooth or NFC, and will need to download the Google Authenticator app.
 ## Setting up
 1. Login to the admin interface, and click "Change Password" in the top right.
@@ -15,7 +15,7 @@ If you intend to use your U2F key on Android or iOS, you will need a token that 
 ![U2F token successfully added](https://i.imgur.com/O1x8mDB.png)
 6. Return to the two-factor authentication menu, and follow the link to generate backup codes.  Print or write these backup codes down in a safe place.
 
-# TOTP (Authenticator) apps
+# TOTP (Authenticator) apps (Mobile Phone)
 Any OATH-TOTP authenticator app is suitable for this purpose (e.g. Google Authenticator, Authy, Yubikey TOTP, LastPass TOTP, etc).
 ## Setting up
 1. Login to the admin interface, and click "Change Password" in the top right.
