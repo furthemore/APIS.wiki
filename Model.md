@@ -1,1 +1,1 @@
-![](/model.png)
+![](model.png)
