@@ -38,7 +38,7 @@ Once you have set up your [Event](#Event-Setup), its time to set up the Price Le
 * **Price Level Options:** If there are any included or optional extras with this level, select them here. See the following section for configuring these.
 * **Description:** This description will display to the user when they select the level on the registration form. It passes directly to the browser, so it can render HTML.
 * **BasePrice:** This is the displayed price that will show on each level's card on the registration forms.
-* **Start and End Date:** These define the window this level will be available for. Note: if the form is closed by the dates set in the (Events)[#Event-Setup] section, no levels will show.
+* **Start and End Date:** These define the window this level will be available for. Note: if the form is closed by the dates set in the [Event](#Event-Setup) section, no levels will show.
 * **Public:** This denotes whether a level should be displayed on the form at all. If you uncheck this, it will be available internally but not displayed publicly for people to register. This could be for an internal customer service promotion or anything else you can think of.
 * **Notes:** These are internal notes for details about the object. This is only seen by the admins when logged into the admin interface.
 * **Group:** [Coming Soon]
