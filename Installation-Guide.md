@@ -1,88 +1,34 @@
 # Installation
 APIS has some dependencies that will need to be installed on the server.
 
-## Ubuntu (or other linux) vs Windows
+## Docker compose (recommended)
 
-Python and Django are intended to be run on linux, and APIS was written on linux, however it can be installed on Windows. Badge printing is untested for this platform, but should work with an appropriate wkhtml2pdf binary.
+Our repo's [docker compose](https://github.com/furthemore/APIS/blob/production/docker-compose.yaml) has everything you need to run a fresh instance of APIS.
 
-For windows installations, FastCGI/IIS setup instructions can be found [here](http://mrtn.me/blog/2012/06/27/running-django-under-windows-with-iis-using-fcgi/) and [here](https://www.toptal.com/django/installing-django-on-iis-a-step-by-step-tutorial)
+### Prerequisites:
+* Install [Docker](https://docs.docker.com/engine/install/) with the [compose plugin](https://docs.docker.com/compose/install/) (or another container runtime like [Podman](https://podman.io/).
+* git, or a [direct download](https://github.com/furthemore/APIS/archive/refs/heads/production.zip) of this repo.
 
-## Postgres 9.3
-This is usually available through apt if using an Ubuntu server. For other servers or additional installation instructions see: https://www.postgresql.org/download/
+1. Clone this repo: `git clone https://github.com/furthemore/APIS.git && cd APIS`
+2. Copy and populate the environment file: `cp example.env .env`
+  1. Carefully inspect `.env` and populate fields as necessary.
+  2. For production:
+     1. `DJANGO_SECRET_KEY=` should be set to a random string, you can generate one with `openssl rand -base64 32`.
+     1. `DJANGO_DEBUG=0` - **_Do not use debug in production!!_**
+2. Start the app: `docker compose up -d`
+3. Watch the logs: `docker compose logs -f`
+4. The app should be available at `http://localhost:8080`
 
-**See the full installation script below for additional steps**
+## Manual install
 
-Optional - If you want to be able to administer the database from outside the server, see the docs here: https://www.postgresql.org/docs/9.3/static/admin.html
-
-## Psycopg 2.4.5 
-Installation instructions are available here:  https://docs.djangoproject.com/en/1.9/ref/databases/#postgresql-notes
-
-## Apache2
-This is available through apt if using an Ubuntu server. See https://httpd.apache.org/ for instructions and documentation.
-
-## Libapache2-mod-wsgi
-Installation instructions are available here: https://docs.djangoproject.com/en/1.9/topics/install/#install-apache-and-mod-wsgi  
-
-## Git
-For Ubuntu, installation and configuration instructions are here: https://help.ubuntu.com/lts/serverguide/git.html
-
-## Django 1.11.15
-This is usually available through apt if using an Ubuntu server.
-
-## Django-Import-Export
-Additional installation and setup documentation for this admin plugin is available here: https://django-import-export.readthedocs.io/en/latest/installation.html 
+N.B. None of our developers use Windows, so APIS probably will not run bare-metal on Windows without significant headache.  If you must use windows, you'll need to either use the Docker container or WSL, but YMMV.
 
 ## Merchant Account
-The current implementation is Square. If you'd like to use a different account, replace the square implementations on checkout templates and change the payments.py file as needed to perform transactions. 
+The current implementation is Square.  We are looking to add support for other merchant gateways, but don't have a generic enough framework to support others at the moment.  PRs are welcome.
 
-**DO NOT** check in your production merchant account keys.
+For testing or development, you can create a developer account and use the [a sandbox token](https://developer.squareup.com/docs/devtools/developer-dashboard).  Populate the appropriate values as environment variables.
 
-## Other Installation Stuff
-Some of this might be in the full installation script below. Werkzeug should not be installed on production servers unless you know how to secure it properly.
+### Square webhook configuration
+TODO
 
-    sudo apt-get install python-dev libffi-dev libssl-dev sendmail python-configobj zlib1g libx11-6 fontconfig libfreetype6 libxext6 libxrender
-    sudo pip install pytz authorizenet django-import-export django-mathfilters django-nested-inline django-extensions Werkzeug
-    cd /tmp
-    wget https://downloads.wkhtmltopdf.org/0.12/0.12.4/wkhtmltox-0.12.4_linux-generic-amd64.tar.xz
-    sudo tar -C /usr/local -xJvf wkhtmltox-0.12.4_linux-generic-amd64.tar.xz wkhtmltox
-
-
-# Full Installation Script
-We try to keep this as up-to-date as possible. YYMV.
-
-    apt-get update
-    sudo apt-get install postgresql-9.3 python-psycopg2
-    sudo -u postgres psql postgres
-
-    create database <db>;
-    create user <user>;
-    alter user <user> with password 'something-here';
-    ALTER ROLE <user> SET client_encoding TO 'utf8';
-    ALTER ROLE <user> SET default_transaction_isolation TO 'read committed';
-    ALTER ROLE <user> SET timezone TO 'UTC';
-    GRANT ALL PRIVILEGES ON DATABASE <db> TO <user> ;
-
-    sudo service postgresql start
-    sudo update-rc.d postgresql enable
-    sudo apt-get install libapache2-mod-wsgi git
-    sudo apt-get install python-dev libffi-dev libssl-dev libxml2-dev libxslt1-dev zlib1g-dev
-    sudo apt-get install python-pip build-essential
-    sudo pip install pytz django-import-export django-mathfilters django-nested-inline
-    sudo pip install Django==1.1.6
-    sudo pip install pyxb==1.2.4
-    sudo pip install -U pip`
-
-**The following are general steps to getting the site running. See the Django tutorial for more information.**
-
-    cd ~
-    mkdir projects
-    cd projects
-    git clone https://github.com/furthemore/APIS.git
-    --change settings in APIS/fm_eventmanager/settings.py as needed--
-    --DEBUG to true or false (depending on server role)
-    --Mail service settings
-    --change path in wsgi.py--
-    --create superuser--
-    --migrate database--
-    --collect static--
 
