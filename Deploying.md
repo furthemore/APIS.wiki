@@ -1,31 +1,7 @@
-# Stage
-```
-sudo -u apis -i
-cd stage/
+# Github actions
 
-# Grab the version you want
-git pull origin production
+Deploying the Furthemore instance of APIS is handled via a [this Github Actions pipeline]( https://github.com/furthemore/APIS/actions/workflows/docker.yml).  Other events with code forks may find it useful to configure their deployment on a VPS or remote VM in a similar manner.
 
-# Install any extra dependencies
-pip install -r requirements.txt
-
-# Enable maintenance mode (optional - recommended for complex deploys & database migrations)
-./manage.py maintenance_mode on
-
-# Migrate the database
-./manage.py migrate
-
-# Collect static resources
-./manage.py collectstatic --noinput
-
-# Kick over apache
-sudo systemctl apache2 reload
-
-# Disable maintenance mode
-./manage.py maintenance_mode off
-```
-
-:confetti_ball: 
-
-# Production
-Same as stage, but `cd APIS` instead at step 2.
+The action takes the following steps:
+* Builds a docker container and tags that image according to the environment (production, staging)
+* SSH into the server to pull and recreate the backend containers.
