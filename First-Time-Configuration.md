@@ -48,6 +48,23 @@ Once you have set up your [Event](#Event-Setup), its time to set up the Price Le
 * **Accompanied:** In a future release, this will ensure that if this level is selected, a non-minor level must be added to the cart first and be purchased along with this level. Currently there is no enforcement logic and it is just for your information.
 * **Attendee, Marketplace, Staff:** These settings control whether this level is shown on these respective forms.
 
+## Shirt Sizes
+If you are going to be offering shirts either as an included or purchasable option, set up the shirt sizes first. Currently the Shirt Sizes table is merely a lookup list of the sizes you will have available. This is a global list for all shirt size products. In a future release, this will be configurable by Attendee, Marketplace, Staff, so different sizing options can be made available for each. 
+
+## Price Level Options
+* **Name:** The name of the item to be displayed to the user.
+* **Price:** The price of the item. Set to 0 for an item that is included free with that level.
+* **Type:** Quantity, Yes/No, Shirt Size, String. This controls which type of control is shown for the item.
+  * Quantity: Will show a number field, for items someone should be able to pay for multiples.
+  * Yes/No: Will show a checkbox, for items that someone selects whether or not they want one.
+  * Shirt Size: Will show a drop down containing the [shirt sizes](#Shirt-Sizes) you set up in the previous section.
+  * String: Frankly unsure if this is implemented but will show a text box for free text entry for items that need additional information not fitting into the above.
+* **Option Image:** File upload for an image of the item, not currently implemented but will be in a future release.
+* **Required:** This can be used to require a response for an item. For Shirt Sizes, this requires a size set. For Yes/No it requires the box to be checked, etc.
+* **Active:** This controls whether or not the option is displayed on the assigned levels at all.
+* **Rank:** TBD
+* **Description:** Text to show describing the item.
+
 # Setting Up Access
 
 Coming Soon
